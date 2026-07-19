@@ -1,0 +1,38 @@
+title + '</h3><p>' + (coupon.status === 'activated' ? '<b>[АКТИВОВАНО]</b>' : 'Доступний') + '</p>';
+                card.onclick = function() { openModal(coupon.id); };
+                container.appendChild(card);
+            });
+        }
+        function openModal(id) {
+            var coupon = coupons.find(function(c) { return c.id === id; });
+            document.getElementById('modalTitle').innerText = coupon.title;
+            document.getElementById('modalDescription').innerText = coupon.status === 'activated' ? coupon.desc + " (Цей купон вже успішно активовано!)" : coupon.desc;
+            var actionsContainer = document.getElementById('modalActions');
+            var buttonsHtml = '<button class="btn-view" onclick="viewCoupon(\'' + coupon.desc + '\')">Подивитись купон</button>';
+            if (coupon.status !== 'activated') {
+                buttonsHtml += '<button class="btn-activate" onclick="activateCoupon(' + id + ')">Активувати купон</button>';
+            }
+            buttonsHtml += '<button class="btn-delete" onclick="deleteCoupon(' + id + ')">Видалити купон навсегда</button>';
+            actionsContainer.innerHTML = buttonsHtml;
+            modal.style.display = 'flex';
+        }
+        function closeModal() { modal.style.display = 'none'; }
+        function viewCoupon(desc) { alert('Вміст купона: ' + desc); }
+        function activateCoupon(id) {
+            coupons.find(function(c) { return c.id === id; }).status = 'activated';
+            alert('Купон успішно активовано!');
+            closeModal();
+            renderCoupons();
+        }
+        function deleteCoupon(id) {
+            if (confirm("Ви впевнені, що хочете видалити цей купон назавжди?")) {
+                coupons = coupons.filter(function(c) { return c.id !== id; });
+                closeModal();
+                renderCoupons();
+            }
+        }
+        window.onclick = function(event) { if (event.target == modal) { closeModal(); } }
+        renderCoupons();
+    </script>
+</body>
+</html>
